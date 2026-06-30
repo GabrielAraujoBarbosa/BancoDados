@@ -12,7 +12,7 @@ Foi utilizado o **Modelo Entidade-Relacionamento** na ferramenta Draw.io para a 
 
 Foi utilizado a ferramenta **MySQL Workbench** para a elaboração:
 
-![MySQL Model](./Physical%20Model/modelo-mysql.png)
+![MySQL Model](./Physical%20Model/modelo-fisico.png)
 
 Após o Diagrama Físico foi gerado o script SQL na mesma ferramenta (via engenharia direta):
 
