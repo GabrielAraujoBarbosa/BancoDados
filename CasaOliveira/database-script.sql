@@ -32,8 +32,8 @@ CREATE TABLE IF NOT EXISTS `casa-oliveira_db`.`Cliente` (
   `estado_civil_cliente` VARCHAR(45) NOT NULL,
   `data_cadastro_cliente` DATE NOT NULL DEFAULT current_timestamp,
   PRIMARY KEY (`cod_cliente`),
-  UNIQUE INDEX `cpf_cliente_UNIQUE` (`cpf_cliente` ASC) VISIBLE,
-  UNIQUE INDEX `email_cliente_UNIQUE` (`email_cliente` ASC) VISIBLE)
+  UNIQUE INDEX `cpf_cliente_UNIQUE` (`cpf_cliente`) ,
+  UNIQUE INDEX `email_cliente_UNIQUE` (`email_cliente`) )
 ENGINE = InnoDB;
 
 
@@ -86,14 +86,14 @@ CREATE TABLE IF NOT EXISTS `casa-oliveira_db`.`Funcionário` (
   `cargo_funcionario` VARCHAR(30) NOT NULL,
   `salario_funcionario` DECIMAL(7,2) NOT NULL,
   PRIMARY KEY (`codigo_funcionario`),
-  UNIQUE INDEX `cpf_funcionario_UNIQUE` (`cpf_funcionario` ASC) VISIBLE,
-  UNIQUE INDEX `rg_funcionario_UNIQUE` (`rg_funcionario` ASC) VISIBLE,
-  UNIQUE INDEX `certidao_nascimento_filho_UNIQUE` (`certidao_nascimento_filho` ASC) VISIBLE,
-  UNIQUE INDEX `certificado_reservista_UNIQUE` (`certificado_reservista` ASC) VISIBLE,
-  UNIQUE INDEX `certidao_casamento_UNIQUE` (`certidao_casamento` ASC) VISIBLE,
-  UNIQUE INDEX `titulo_eleitor_UNIQUE` (`titulo_eleitor` ASC) VISIBLE,
-  UNIQUE INDEX `telefone_funcionario_UNIQUE` (`telefone_funcionario` ASC) VISIBLE,
-  UNIQUE INDEX `email_funcionario_UNIQUE` (`email_funcionario` ASC) VISIBLE)
+  UNIQUE INDEX `cpf_funcionario_UNIQUE` (`cpf_funcionario`) ,
+  UNIQUE INDEX `rg_funcionario_UNIQUE` (`rg_funcionario` ) ,
+  UNIQUE INDEX `certidao_nascimento_filho_UNIQUE` (`certidao_nascimento_filho`) ,
+  UNIQUE INDEX `certificado_reservista_UNIQUE` (`certificado_reservista`) ,
+  UNIQUE INDEX `certidao_casamento_UNIQUE` (`certidao_casamento`) ,
+  UNIQUE INDEX `titulo_eleitor_UNIQUE` (`titulo_eleitor`) ,
+  UNIQUE INDEX `telefone_funcionario_UNIQUE` (`telefone_funcionario`) ,
+  UNIQUE INDEX `email_funcionario_UNIQUE` (`email_funcionario`) )
 ENGINE = InnoDB;
 
 
@@ -113,8 +113,8 @@ CREATE TABLE IF NOT EXISTS `casa-oliveira_db`.`Estoque` (
   `setor_estoque` VARCHAR(30) NOT NULL,
   `fk_codigo_produto` INT NOT NULL,
   PRIMARY KEY (`codigo_estoque`),
-  INDEX `fk_Estoque_Produto_idx` (`fk_codigo_produto` ASC) VISIBLE,
-  UNIQUE INDEX `numero_lote_estoque_UNIQUE` (`numero_lote_estoque` ASC) VISIBLE,
+  INDEX `fk_Estoque_Produto_idx` (`fk_codigo_produto`) ,
+  UNIQUE INDEX `numero_lote_estoque_UNIQUE` (`numero_lote_estoque`) ,
   CONSTRAINT `fk_Estoque_Produto`
     FOREIGN KEY (`fk_codigo_produto`)
     REFERENCES `casa-oliveira_db`.`Produto` (`codigo_produto`)
@@ -135,8 +135,8 @@ CREATE TABLE IF NOT EXISTS `casa-oliveira_db`.`Venda` (
   `fk_cod_cliente` INT NOT NULL,
   `fk_codigo_funcionario` INT NOT NULL,
   PRIMARY KEY (`codigo_venda`),
-  INDEX `fk_Venda_Cliente1_idx` (`fk_cod_cliente` ASC) VISIBLE,
-  INDEX `fk_Venda_Funcionário1_idx` (`fk_codigo_funcionario` ASC) VISIBLE,
+  INDEX `fk_Venda_Cliente1_idx` (`fk_cod_cliente`),
+  INDEX `fk_Venda_Funcionário1_idx` (`fk_codigo_funcionario`),
   CONSTRAINT `fk_Venda_Cliente1`
     FOREIGN KEY (`fk_cod_cliente`)
     REFERENCES `casa-oliveira_db`.`Cliente` (`cod_cliente`)
@@ -160,13 +160,11 @@ CREATE TABLE IF NOT EXISTS `casa-oliveira_db`.`Item_Venda` (
   `desconto_item` DECIMAL(4,2) NOT NULL DEFAULT 0.0,
   `quantidade_item` INT NOT NULL DEFAULT 1,
   `subtotal_item` DECIMAL(7,2) NOT NULL,
-  `fk_codigo_venda` INT NOT NULL,
-  `fk_codigo_produto` INT NOT NULL,
   `fk_codigo_produto` INT NOT NULL,
   `fk_codigo_venda` INT NOT NULL,
   PRIMARY KEY (`codigo_item_venda`),
-  INDEX `fk_Item_Venda_Produto1_idx` (`fk_codigo_produto` ASC) VISIBLE,
-  INDEX `fk_Item_Venda_Venda1_idx` (`fk_codigo_venda` ASC) VISIBLE,
+  INDEX `fk_Item_Venda_Produto1_idx` (`fk_codigo_produto`) ,
+  INDEX `fk_Item_Venda_Venda1_idx` (`fk_codigo_venda`) ,
   CONSTRAINT `fk_Item_Venda_Produto1`
     FOREIGN KEY (`fk_codigo_produto`)
     REFERENCES `casa-oliveira_db`.`Produto` (`codigo_produto`)
@@ -197,7 +195,7 @@ CREATE TABLE IF NOT EXISTS `casa-oliveira_db`.`Pagamento` (
   `status_pagamento` ENUM("Pendente", "Aprovado", "Recusado") NULL DEFAULT 'Pendente',
   `fk_codigo_venda` INT NOT NULL,
   PRIMARY KEY (`codigo_pagamento`),
-  INDEX `fk_Pagamento_Venda1_idx` (`fk_codigo_venda` ASC) VISIBLE,
+  INDEX `fk_Pagamento_Venda1_idx` (`fk_codigo_venda`) ,
   CONSTRAINT `fk_Pagamento_Venda1`
     FOREIGN KEY (`fk_codigo_venda`)
     REFERENCES `casa-oliveira_db`.`Venda` (`codigo_venda`)
